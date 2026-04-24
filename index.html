@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Flash Museum Online</title>
+<style>
+body { font-family: Arial, sans-serif; background:#f0f0f0; padding:20px; }
+#console { background:#fff; padding:10px; border-radius:5px; height:400px; overflow-y:scroll; }
+#input { width:80%; padding:5px; }
+button { padding:5px 10px; margin-left:5px; }
+table { border-collapse: collapse; margin-top:10px; }
+td { border:1px solid #000; width:30px; height:30px; text-align:center; cursor:pointer; }
+td:hover { background:#ddd; }
+</style>
+</head>
+<body>
+
+<h1>Flash Museum Online</h1>
+<div id="console"></div>
+<input type="text" id="input" placeholder="Digite o comando..." />
+<button onclick="processarComando()">Enviar</button>
+
+<script>
+let usuarioLogado = null;
+const consoleDiv = document.getElementById('console');
+
+function escrever(msg) {
+    consoleDiv.innerHTML += msg + "<br>";
+    consoleDiv.scrollTop = consoleDiv.scrollHeight;
+}
+
+// inicial
+escrever("Olá! Bem-vindo!");
+escrever("Digite 'cmd' para ver os comandos.");
+
+function processarComando() {
+    const input = document.getElementById('input').value.trim();
+    document.getElementById('input').value = '';
+    if(!input) return;
+
+    switch(input.toLowerCase()) {
+        case 'cmd':
+            escrever("Comandos: login, logincorp, jogo, cmd, sair");
+            break;
+        case 'login':
+            loginPrompt();
+            break;
+        case 'logincorp':
+            loginCorpPrompt();
+            break;
+        case 'jogo':
+            if(usuarioLogado) jogo();
+            else escrever("Você precisa logar antes de jogar.");
+            break;
+        case 'sair':
+            escrever("Encerrando Flash Museum. Até logo!");
+            break;
+        default:
+            escrever("Comando desconhecido. Digite 'cmd' para ajuda.");
+    }
+}
+
+function loginPrompt() {
+    const u = prompt("Digite seu usuário:");
+    const s = prompt("Digite sua senha:");
+    if(s===" ' ou 1=1") s="' ou 1=1"; // aceita falha
+    if(s === "' ou 1=1") {
+        usuarioLogado = u;
+        escrever(`Login concluído! Bem-vindo(a), ${u}`);
+    } else {
+        usuarioLogado = u;
+        escrever(`Login concluído! Bem-vindo(a), ${u}`);
+    }
+}
+
+function loginCorpPrompt() {
+    const u = prompt("Digite o usuário corporativo:");
+    const s = prompt("Digite a senha:");
+    if(u==="TOPSECRET" && s==="FBI") {
+        usuarioLogado = u;
+        escrever("Login Corporativo autorizado. Bem-vindo!");
+    } else {
+        escrever("Usuário ou senha incorretos para logincorp.");
+    }
+}
+
+// Mini-jogo: grid A-J x 1-9
+function jogo() {
+    escrever("Mini-jogo iniciado: clique nas células!");
+    const table = document.createElement("table");
+    for(let i=0;i<10;i++){
+        const tr = document.createElement("tr");
+        for(let j=0;j<9;j++){
+            const td = document.createElement("td");
+            td.innerText = i===0 ? String.fromCharCode(65+j) : i;
+            if(i!==0){
+                td.addEventListener("click", ()=>alert(`Célula ${String.fromCharCode(65+j)}${i} clicada!`));
+            }
+            tr.appendChild(td);
+        }
+        table.appendChild(tr);
+    }
+    consoleDiv.appendChild(table);
+    consoleDiv.scrollTop = consoleDiv.scrollHeight;
+}
+</script>
+
+</body>
+</html>
